@@ -1,0 +1,17 @@
+{
+ "_説明": "トップの文面と記事の選び方。latest.mode を auto にすると日付がいちばん新しい記事になる。slides の who・what は HTML 可",
+ "slides": [
+  { "theme": "s1", "label": "2015年から書いています", "who": "友達と", "what": "飲食店をやっています。", "text": "わっしーです。UZU-GROUPの代表をしています。墨田区で飲食店をやりながら、考えたことをここに書いています。", "button": "書いている人について", "url": "/about-author/" },
+  { "theme": "s2", "label": "かめぱん ／ かめぱんCafe", "who": "かめぱん<span class=\"san\">さん</span><span class=\"to\">と</span>", "what": "かめぱんCafe<span class=\"mo\">もやっています。</span>", "text": "かめぱんさんと一緒に、かめぱんCafe（かめぱん x UZU）をやっています。", "button": "かめぱんCafeについて", "url": "https://www.uzu-group.com/" },
+  { "theme": "s3", "label": "あづまテラス商店街", "who": "近所の店主たちと", "what": "商店街もやってます。", "text": "あづまテラス商店街で、近所のお店と一緒にイベントやスタンプラリーをやっています。", "button": "あづまテラス商店街について", "url": "https://www.azuma-terrace.com/" },
+  { "theme": "s4", "label": "飲食店とIT", "who": "<span class=\"mk\">AI</span><span class=\"mk-pc\">と</span>", "what": "<span class=\"mk\">お店のシステム</span>もつくってます。", "text": "飲食店やお店で使う、AIをベースにしたシステムを作っています。LINEのクーポンや順番待ちなど。", "button": "飲食店とITの記事を読む", "url": "/#it" }
+ ],
+ "latest": { "mode": "manual", "id": 7984 },
+ "picks": [
+  { "title": "飲食店をやるということ", "ids": [500, 7334, 4789] },
+  { "title": "飲食店とIT", "anchor": "it", "ids": [4914, 579, 7170] },
+  { "title": "墨田区のこと", "ids": [7624, 6898, 8000] }
+ ],
+ "food": { "main": 3527, "ids": [3232, 577, 610], "category": 8 },
+ "popular": [3527, 3773, 648, 500, 3371]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "uzulog-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UZULOG（uzulog.com）の静的サイト",
+  "scripts": {
+    "build": "node build.mjs",
+    "verify": "node build.mjs && node scripts/verify.mjs"
+  }
+}

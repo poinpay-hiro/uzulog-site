@@ -1,0 +1,22 @@
+/dist/
+node_modules/
+.DS_Store
+*.log
+.claude/
+.env
+.env.*
+.review-approved
+
+# 入れてはいけないもの（CLAUDE.md §1。verify の禁止物検査でも見る）
+owner-export/
+raw/
+original/
+design-preview/
+design-reference/
+reports/
+amazon-tags*
+*.csv
+*.xml
+*.pdf
+*.mov
+*.zip

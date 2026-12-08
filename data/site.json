@@ -1,0 +1,13 @@
+{
+ "_説明": "indexable を true にすると全ページの noindex が外れる（DNS 切り替えのときに別の指示で行う）。amazonTag を空にするとタグ・rel・広告の表示が全部外れる",
+ "name": "UZULOG",
+ "tagline": "地元で飲食店を友達とやってる人のBLOG",
+ "baseUrl": "https://uzulog.com",
+ "indexable": false,
+ "amazonTag": "amazon-asociate-22",
+ "amazonLinks": 50,
+ "amazonNotice": "Amazonのアソシエイトとして、UZULOGは適格販売により収入を得ています。",
+ "amazonPostNotice": "この記事には広告リンクがあります",
+ "adsenseClient": "ca-pub-1745234959191662",
+ "perPage": 10
+}
