@@ -1,4 +1,6 @@
 (function () {
+  // 旧 URL（/?p=番号）から転送されて来たとき、アドレス欄に残る ?p= を消す（Vercel の転送は ? 以降を引き継ぐため）
+  if (location.pathname !== "/" && /^\?(p|page_id)=\d+$/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
   // 一番上の4枚: 5秒ごとに切り替え。「動きを減らす」設定の人には自動再生しない
   var slides = [].slice.call(document.querySelectorAll(".slide")), dots = [].slice.call(document.querySelectorAll(".dot")), play = document.querySelector(".play");
   if (slides.length) {

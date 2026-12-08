@@ -1,6 +1,6 @@
 // 検品。1つでも FAIL なら終了コード1。WARN は push を止めないが報告に書く。弱める変更は事前承認必須（CLAUDE.md §2）
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { execFileSync } from "node:child_process";
-import { ROOT, rj, walk, site, posts, cats, readDoc } from "../lib/site.mjs"; import { plain } from "../lib/decor.mjs"; import { json as vercelJson, config } from "./gen-vercel.mjs";
+import { ROOT, rj, walk, site, posts, cats, readDoc } from "../lib/site.mjs"; import { plain } from "../lib/decor.mjs"; import { json as vercelJson, config, extra } from "./gen-vercel.mjs";
 const DIST = path.join(ROOT, "dist"), M = path.join(os.homedir(), "uzulog-migration"); let fail = 0, warn = 0, n = 0;
 const ck = (name, bad, info = "") => { n++; const ok = Array.isArray(bad) ? !bad.length : !bad; if (!ok) fail++; console.log(`${ok ? "PASS" : "FAIL"} ${n}. ${name}${info ? `（${info}）` : ""}${ok ? "" : " → " + JSON.stringify(Array.isArray(bad) ? [bad.length, ...bad.slice(0, 5)] : bad)}`); };
 const wn = (name, msg) => { n++; warn++; console.log(`WARN ${n}. ${name} → ${msg}`); };
@@ -80,4 +80,27 @@ if (fs.existsSync(M)) {
   ck("使わない旧 Amazon タグの混入0", otherTags);
   ck("記事が引っ越しの変換結果と同じ", posts.filter((p) => { const f = path.join(M, path.relative(path.join(ROOT, "content"), p.file)); return fs.existsSync(f) && fs.readFileSync(f, "utf8") !== fs.readFileSync(p.file, "utf8"); }).map((p) => p.id));
 } else wn("個人情報・変換結果との照合", "引っ越し作業フォルダが無い環境なので省略");
+
+// 追加の転送とプライバシーポリシー（2026-12-08・ops id=63）。規則は Vercel と同じ順に当てて、行き先のファイルを見る
+const pv = H.get("/privacy/index.html") || "", pd = rj("data/privacy.json");
+ck("/privacy/ がある（広告・Amazon・計測・問い合わせ先・制定日）", ["Google AdSense", site.amazonNotice, "Vercel Web Analytics", `href="${pd.contact.url}">${pd.contact.text}`, `制定日：${+pd.date.slice(0, 4)}年${+pd.date.slice(5, 7)}月${+pd.date.slice(8)}日`].filter((t) => !pv.includes(t)));
+ck("全ページのフッターに /privacy/ へのリンクが1つ", html.filter((f) => H.get(f).slice(H.get(f).indexOf('<footer class="site">')).split('<a href="/privacy/">').length !== 2));
+const total = config.redirects.length + config.rewrites.length + config.headers.length;
+ck("転送などの合計が Vercel の上限2,048以内", total > 2048, `転送${config.redirects.length}＋ほか${total - config.redirects.length}＝${total}`);
+const rules = config.redirects.filter((x) => !x.has).map((x) => ({ ...x, re: x.source.includes(":") ? new RegExp(`^${x.source.replace(/\.(?=:\w+\()/g, "\\.").replace(/:(\w+)\(/g, "(?<$1>")}$`) : null }));
+const go = (u) => { for (const x of rules) { const m = x.re ? u.match(x.re) : x.source === u; if (m) return x.re ? x.destination.replace(/:(\w+)/g, (_, k) => m.groups[k]) : x.destination; } return null; };
+const lands = (u, want) => { const d = go(u); return d && has(d) && !go(d) && (!want || d === want); };
+const samples = []; const add = (u, want) => { for (const v of /\.\w+$/.test(u) ? [u] : [u, u.replace(/\/$/, "")]) samples.push([v, want]); };
+for (const f of files) if (/^\/images\/uploads\//.test(f)) { add("/wp-content" + f.slice(7), f); if (!/-\d+x\d+\.\w+$/.test(f)) add("/wp-content" + f.slice(7).replace(/(\.\w+)$/, "-300x225$1"), f); } else if (/^\/images\/livedoor\.blogimg\.jp\/sanagiboy\//.test(f)) add("/wp-content/uploads/2016" + f.slice(27).replace(/(\.\w+)$/, "-s$1"), f);
+for (const x of rj("data/image-redirects.json")) add(x.source, x.destination);
+for (const p of posts) { const [, y, m, d] = p.url.split("/"), to = y === "2000" ? p.url : `/${y}/`; add(`/${y}/${m}/`, to); add(`/${y}/${m}/${d}/`, to); if (y !== "2000") for (const q of ["", `${m}/`, `${m}/${d}/`]) add(`/${y}/${q}page/2/`, to); }
+for (const c of cats) { const k = Math.ceil(c.posts.length / site.perPage), w = encodeURI(c.url); for (const i of [1, k + 1, k + 2, k + 10, 100, 250]) if (i === 1 || i > k) for (const u of [c.url, w, w.replace(/%\w\w/g, (x) => x.toLowerCase())]) add(`${u}page/${i}/`, w); }
+ck("追加した転送の行き先がある（1回で着く）", [...extra.filter((x) => !x.destination.includes(":") && !has(x.destination)).map((x) => x.source), ...samples.filter(([u, w]) => !lands(u, w)).map(([u]) => u)], `${samples.length}通り`);
+ck("今あるページ・ファイルが転送に当たらない", [...files].map((f) => f.replace(/index\.html$/, "")).flatMap((u) => [u, encodeURI(u)]).filter((u) => go(u)));
+if (fs.existsSync(M)) {
+  // 外すと決めたもの: 宣伝のバナー2枚（段階1で本文から外した）と旧プロフィールの顔写真
+  const gone = /f5e2261e9928a1a344e0efa512732b9f|501a7c5dc8ec23f80828e31a14cfc947|2016\/02\/FullSizeRender/, base = "https://uzulog.com/wp-content/", mj = (x) => Object.keys(JSON.parse(fs.readFileSync(path.join(M, "reports", x), "utf8")));
+  const old = [...new Set([...mj("image-manifest.json"), ...mj("image-alias.json")])].filter((u) => u.startsWith(base)).map((u) => u.slice(18).replace(/\?.*/, ""));
+  ck("記録にある旧画像のURLが新しい画像に着く", old.length < 4500 ? ["照合元が少なすぎる"] : old.filter((u) => !lands(u) !== gone.test(u)), `${old.length}件・うち外したもの${old.filter((u) => gone.test(u)).length}`);
+} else wn("旧画像のURLとの照合", "引っ越し作業フォルダが無い環境なので省略");
 console.log(`\n${n}項目: FAIL ${fail}・WARN ${warn}`); process.exit(fail ? 1 : 0);

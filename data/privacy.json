@@ -1,0 +1,24 @@
+{
+ "_説明": "プライバシーポリシー（/privacy/）の文面。date は制定日（YYYY-MM-DD）。公開する日に合わせて直す。本文の https:// は自動でリンクになる",
+ "title": "プライバシーポリシー",
+ "date": "2026-12-08",
+ "lead": "UZULOG（https://uzulog.com）での、読んでくださる方の情報の扱いについてまとめています。",
+ "sections": [
+  { "h": "広告について", "p": [
+   "このサイトでは、Google AdSense を使って広告を表示しています。Google などの広告配信事業者は、Cookie を使って、このサイトやほかのサイトを以前に見たときの情報をもとに広告を表示します。",
+   "自分に合わせた広告は、Google の「広告設定」（https://adssettings.google.com）で止められます。Google 以外の事業者の Cookie は、https://www.aboutads.info で止められるものがあります。",
+   "Google がデータをどう使うかは、https://policies.google.com/technologies/partner-sites?hl=ja に説明があります。"
+  ] },
+  { "h": "Amazon のリンクについて", "p": [
+   "Amazonのアソシエイトとして、UZULOGは適格販売により収入を得ています。",
+   "Amazon へのリンクを開くと、Amazon が Cookie などで、このサイトから来たことを記録する場合があります。"
+  ] },
+  { "h": "アクセスの計測について", "p": [
+   "どの記事が読まれているかを知るために、Vercel Web Analytics を使っています。見たページ、どこから来たか、おおまかな地域、端末やブラウザの種類などを集計します。この計測に Cookie は使わず、個人を特定する目的では使いません。"
+  ] },
+  { "h": "外部のサイトについて", "p": ["リンク先のサイトでの情報の扱いは、それぞれのサイトの決まりによります。"] },
+  { "h": "変更について", "p": ["内容を変えたときは、このページに載せます。"] }
+ ],
+ "operator": "UZULOG",
+ "contact": { "text": "UZU-GROUP の公式サイト", "url": "https://www.uzu-group.com/" }
+}

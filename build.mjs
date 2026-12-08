@@ -1,6 +1,6 @@
 // dist/ を作る（Node 標準だけ）。記事は content/、文面は data/、画像などは public/
 import fs from "node:fs"; import path from "node:path";
-import { ROOT, site, top, author, posts, cats, catsOf, get, redirects, readDoc, e, excerpt, jdate, num, row, popular, page } from "./lib/site.mjs";
+import { ROOT, rj, site, top, author, posts, cats, catsOf, get, redirects, readDoc, e, excerpt, jdate, num, row, popular, page } from "./lib/site.mjs";
 import { decor } from "./lib/decor.mjs";
 const DIST = path.join(ROOT, "dist"); fs.rmSync(DIST, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, "public"), DIST, { recursive: true, mode: fs.constants.COPYFILE_FICLONE }); fs.cpSync(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
@@ -45,13 +45,24 @@ const blog = readDoc(path.join(ROOT, "content/pages/about-blog.md")), who = read
 put(blog.url, page({ url: blog.url, title: blog.title, desc: excerpt(blog.body, 110), main: `<main class="post"><article><h1>${e(blog.title)}</h1><div class="body">
 ${bodyOf(blog)}<!--/body--></div></article>
 ${box}</main>` }));
-const [ep, sns] = who.body.split("<!-- SNS -->\n"), strip = (h) => h.replace(/<span class="mk(?:-pc)?">/g, "<span>");
+const [ep, sns] = who.body.split("<!-- SNS -->\n");
 put(who.url, page({ url: who.url, title: "書いている人", desc: `${author.name} ／ ${author.role}。${author.intro}`, main: `<main class="post"><article><h1>書いている人</h1>
 <section class="author big-author"><img src="/icon-400.jpg" alt="UZULOGを書いている人のアイコン" width="140" height="140"><div><strong>${e(author.name)}<span> ／ ${e(author.role)}</span></strong><p>${e(author.intro)}</p></div></section>
-<ul class="acts">${top.slides.map((s) => `<li><h2>${strip(s.who + s.what)}</h2><p>${e(s.text)}</p>${s.url === who.url ? "" : `<a class="more" href="${s.url}">${e(s.button)}</a>`}</li>`).join("")}</ul>
+<ul class="acts">${top.slides.map((s) => `<li><h2>${e(s.name)}</h2><p>${e(s.text)}</p>${s.url === who.url ? "" : `<a class="more" href="${s.url}">${e(s.button)}</a>`}</li>`).join("")}</ul>
 <div class="body">
 ${decor(ep)}<h4>お店</h4><ul>${author.stores.map((s) => `<li><a href="${author.storesUrl}">${e(s)}</a></li>`).join("")}</ul>
 ${decor(sns)}<!--/body--></div></article></main>` }));
+
+// プライバシーポリシー（文面は data/privacy.json）
+const pv = rj("data/privacy.json"), auto = (s) => e(s).replace(/https:\/\/[\w./?=&;-]+/g, (u) => `<a href="${u}">${u}</a>`);
+put("/privacy/", page({ url: "/privacy/", title: pv.title, desc: pv.lead, main: `<main class="post"><article><h1>${e(pv.title)}</h1><div class="body">
+<p>${auto(pv.lead)}</p>
+${pv.sections.map((s) => `<h2>${e(s.h)}</h2>\n${s.p.map((t) => `<p>${auto(t)}</p>`).join("\n")}`).join("\n")}
+<h2>運営とお問い合わせ</h2>
+<p>運営：${e(pv.operator)}</p>
+<p>お問い合わせ：<a href="${pv.contact.url}">${e(pv.contact.text)}</a></p>
+<p>制定日：${jdate(pv.date)}</p>
+<!--/body--></div></article></main>` }));
 
 // 一覧（全部・カテゴリ）。1ページの本数と URL は旧サイトと同じ
 function list(base, title, ps, desc) {
@@ -95,7 +106,7 @@ put("/404.html", page({ url: "/404.html", title: "ページが見つかりませ
 ${popular()}</main>` }));
 
 const X = '<?xml version="1.0" encoding="UTF-8"?>\n', jst = (d) => new Date(d + "+09:00"), abs = (u) => site.baseUrl + encodeURI(u);
-put("/sitemap.xml", `${X}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[["/"], ...posts.map((p) => [p.url, p.modified]), [blog.url], [who.url], ...cats.map((c) => [c.url]), ...years.map((y) => [`/${y}/`])].map(([u, m]) => `<url><loc>${abs(u)}</loc>${m ? `<lastmod>${m}+09:00</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`);
+put("/sitemap.xml", `${X}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[["/"], ...posts.map((p) => [p.url, p.modified]), [blog.url], [who.url], ["/privacy/"], ...cats.map((c) => [c.url]), ...years.map((y) => [`/${y}/`])].map(([u, m]) => `<url><loc>${abs(u)}</loc>${m ? `<lastmod>${m}+09:00</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`);
 put("/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
 put("/feed.xml", `${X}<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${site.name}</title><link>${site.baseUrl}/</link><atom:link href="${site.baseUrl}/feed/" rel="self" type="application/rss+xml"/><description>${e(site.tagline)}</description><language>ja</language>\n${posts.slice(0, 10).map((p) => `<item><title>${e(p.title)}</title><link>${abs(p.url)}</link><guid isPermaLink="false">${site.baseUrl}/?p=${p.id}</guid><pubDate>${jst(p.date).toUTCString()}</pubDate><description>${e(excerpt(p.body, 110))}</description></item>`).join("\n")}\n</channel></rss>\n`);
 console.log(`dist: 記事${posts.length} カテゴリ${cats.length} 年${years.length}`);

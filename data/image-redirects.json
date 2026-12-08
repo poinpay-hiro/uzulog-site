@@ -1,0 +1,11 @@
+[
+ { "source": "/wp-content/uploads/2016/03/cropped-img_6557-300x85.jpg", "destination": "/images/uploads/2016/03/cropped-img_6557-300x85.jpg" },
+ { "source": "/wp-content/uploads/2018/10/38A6E45F-26D6-4C60-8E31-F100A936640A-1024x768.jpg", "destination": "/images/uploads/2018/10/38A6E45F-26D6-4C60-8E31-F100A936640A-1024x768.jpg" },
+ { "source": "/wp-content/uploads/2016/09/img_1155.mov", "destination": "/videos/uploads/2016/09/img_1155.mp4" },
+ { "source": "/wp-content/uploads/2016/sanagiboy/imgs/f/2/f2bd39e5-s-150x150.jpg", "destination": "/images/livedoor.blogimg.jp/sanagiboy/imgs/f/2/f2bd39e5.jpg" },
+ { "source": "/wp-content/uploads/2016/07/IMG_0601-576x1024.png", "destination": "/images/uploads/2016/07/IMG_0601-e1469251555265.png" },
+ { "source": "/wp-content/uploads/2016/11/IMG_3556-576x1024.png", "destination": "/images/uploads/2016/11/IMG_3556-e1480181330852.png" },
+ { "source": "/wp-content/uploads/2016/12/IMG_4570-e1481105737954-655x1024.jpg", "destination": "/images/uploads/2016/12/IMG_4570-e1481105756817.jpg" },
+ { "source": "/wp-content/uploads/2016/12/C6F97C34-AF7B-4B54-8C63-6C43A4A5C9D3-682x1024.jpg", "destination": "/images/uploads/2016/12/C6F97C34-AF7B-4B54-8C63-6C43A4A5C9D3-e1483628801483.jpg" },
+ { "source": "/wp-content/uploads/2017/09/IMG_1709-2-576x1024.jpg", "destination": "/images/uploads/2017/09/IMG_1709-2-e1504823898721.jpg" }
+]

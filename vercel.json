@@ -14783,6 +14783,186 @@
    "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/:id(\\d+)/:rest([^/]+)/",
    "destination": "/:y/:m/:d/:id/",
    "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/2016/03/cropped-img_6557-300x85.jpg",
+   "destination": "/images/uploads/2016/03/cropped-img_6557-300x85.jpg",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/2018/10/38A6E45F-26D6-4C60-8E31-F100A936640A-1024x768.jpg",
+   "destination": "/images/uploads/2018/10/38A6E45F-26D6-4C60-8E31-F100A936640A-1024x768.jpg",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/2016/09/img_1155.mov",
+   "destination": "/videos/uploads/2016/09/img_1155.mp4",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/2016/sanagiboy/imgs/f/2/f2bd39e5-s-150x150.jpg",
+   "destination": "/images/livedoor.blogimg.jp/sanagiboy/imgs/f/2/f2bd39e5.jpg",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/2016/07/IMG_0601-576x1024.png",
+   "destination": "/images/uploads/2016/07/IMG_0601-e1469251555265.png",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/2016/11/IMG_3556-576x1024.png",
+   "destination": "/images/uploads/2016/11/IMG_3556-e1480181330852.png",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/2016/12/IMG_4570-e1481105737954-655x1024.jpg",
+   "destination": "/images/uploads/2016/12/IMG_4570-e1481105756817.jpg",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/2016/12/C6F97C34-AF7B-4B54-8C63-6C43A4A5C9D3-682x1024.jpg",
+   "destination": "/images/uploads/2016/12/C6F97C34-AF7B-4B54-8C63-6C43A4A5C9D3-e1483628801483.jpg",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/2017/09/IMG_1709-2-576x1024.jpg",
+   "destination": "/images/uploads/2017/09/IMG_1709-2-e1504823898721.jpg",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/:y(\\d{4})/sanagiboy/:p(.+)-s.:x(\\w+)",
+   "destination": "/images/livedoor.blogimg.jp/sanagiboy/:p.:x",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/uploads/:p(.+)-:w(\\d+)x:h(\\d+).:x(\\w+)",
+   "destination": "/images/uploads/:p.:x",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/:d(uploads|plugins/speech-bubble)/:p(.+)",
+   "destination": "/images/:d/:p",
+   "permanent": true
+  },
+  {
+   "source": "/:y(201[5-9]|202[01])/:r(\\d{2}(?:/\\d{2})?(?:/page/\\d+)?|page/\\d+)/",
+   "destination": "/:y/",
+   "permanent": true
+  },
+  {
+   "source": "/:y(201[5-9]|202[01])/:r(\\d{2}(?:/\\d{2})?(?:/page/\\d+)?|page/\\d+)",
+   "destination": "/:y/",
+   "permanent": true
+  },
+  {
+   "source": "/2000/",
+   "destination": "/2000/01/01/7942/",
+   "permanent": true
+  },
+  {
+   "source": "/2000",
+   "destination": "/2000/01/01/7942/",
+   "permanent": true
+  },
+  {
+   "source": "/2000/:r(\\d{2}(?:/\\d{2})?)/",
+   "destination": "/2000/01/01/7942/",
+   "permanent": true
+  },
+  {
+   "source": "/2000/:r(\\d{2}(?:/\\d{2})?)",
+   "destination": "/2000/01/01/7942/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(uzu代表のほぼ個人的な話|uzu%E4%BB%A3%E8%A1%A8%E3%81%AE%E3%81%BB%E3%81%BC%E5%80%8B%E4%BA%BA%E7%9A%84%E3%81%AA%E8%A9%B1|uzu%e4%bb%a3%e8%a1%a8%e3%81%ae%e3%81%bb%e3%81%bc%e5%80%8b%e4%ba%ba%e7%9a%84%e3%81%aa%e8%a9%b1)/page/:n((?!(?:2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40)(?:/|$))\\d+)/",
+   "destination": "/category/uzu%E4%BB%A3%E8%A1%A8%E3%81%AE%E3%81%BB%E3%81%BC%E5%80%8B%E4%BA%BA%E7%9A%84%E3%81%AA%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(uzu代表のほぼ個人的な話|uzu%E4%BB%A3%E8%A1%A8%E3%81%AE%E3%81%BB%E3%81%BC%E5%80%8B%E4%BA%BA%E7%9A%84%E3%81%AA%E8%A9%B1|uzu%e4%bb%a3%e8%a1%a8%e3%81%ae%e3%81%bb%e3%81%bc%e5%80%8b%e4%ba%ba%e7%9a%84%e3%81%aa%e8%a9%b1)/page/:n((?!(?:2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40)(?:/|$))\\d+)",
+   "destination": "/category/uzu%E4%BB%A3%E8%A1%A8%E3%81%AE%E3%81%BB%E3%81%BC%E5%80%8B%E4%BA%BA%E7%9A%84%E3%81%AA%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(uzu-groupのお話|uzu-group%E3%81%AE%E3%81%8A%E8%A9%B1|uzu-group%e3%81%ae%e3%81%8a%e8%a9%b1)/page/:n((?!(?:2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31)(?:/|$))\\d+)/",
+   "destination": "/category/uzu-group%E3%81%AE%E3%81%8A%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(uzu-groupのお話|uzu-group%E3%81%AE%E3%81%8A%E8%A9%B1|uzu-group%e3%81%ae%e3%81%8a%e8%a9%b1)/page/:n((?!(?:2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31)(?:/|$))\\d+)",
+   "destination": "/category/uzu-group%E3%81%AE%E3%81%8A%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(墨田区のお話|%E5%A2%A8%E7%94%B0%E5%8C%BA%E3%81%AE%E3%81%8A%E8%A9%B1|%e5%a2%a8%e7%94%b0%e5%8c%ba%e3%81%ae%e3%81%8a%e8%a9%b1)/page/:n((?!(?:2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21)(?:/|$))\\d+)/",
+   "destination": "/category/%E5%A2%A8%E7%94%B0%E5%8C%BA%E3%81%AE%E3%81%8A%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(墨田区のお話|%E5%A2%A8%E7%94%B0%E5%8C%BA%E3%81%AE%E3%81%8A%E8%A9%B1|%e5%a2%a8%e7%94%b0%e5%8c%ba%e3%81%ae%e3%81%8a%e8%a9%b1)/page/:n((?!(?:2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21)(?:/|$))\\d+)",
+   "destination": "/category/%E5%A2%A8%E7%94%B0%E5%8C%BA%E3%81%AE%E3%81%8A%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のお話|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%ae%e3%81%8a%e8%a9%b1)/page/:n((?!(?:2|3|4|5|6|7|8|9|10)(?:/|$))\\d+)/",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のお話|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%ae%e3%81%8a%e8%a9%b1)/page/:n((?!(?:2|3|4|5|6|7|8|9|10)(?:/|$))\\d+)",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のお話/uzu代表が行ったお店|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/uzu%E4%BB%A3%E8%A1%A8%E3%81%8C%E8%A1%8C%E3%81%A3%E3%81%9F%E3%81%8A%E5%BA%97|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%ae%e3%81%8a%e8%a9%b1/uzu%e4%bb%a3%e8%a1%a8%e3%81%8c%e8%a1%8c%e3%81%a3%e3%81%9f%e3%81%8a%e5%ba%97)/page/:n((?!(?:2|3|4|5|6|7)(?:/|$))\\d+)/",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/uzu%E4%BB%A3%E8%A1%A8%E3%81%8C%E8%A1%8C%E3%81%A3%E3%81%9F%E3%81%8A%E5%BA%97/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のお話/uzu代表が行ったお店|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/uzu%E4%BB%A3%E8%A1%A8%E3%81%8C%E8%A1%8C%E3%81%A3%E3%81%9F%E3%81%8A%E5%BA%97|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%ae%e3%81%8a%e8%a9%b1/uzu%e4%bb%a3%e8%a1%a8%e3%81%8c%e8%a1%8c%e3%81%a3%e3%81%9f%e3%81%8a%e5%ba%97)/page/:n((?!(?:2|3|4|5|6|7)(?:/|$))\\d+)",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/uzu%E4%BB%A3%E8%A1%A8%E3%81%8C%E8%A1%8C%E3%81%A3%E3%81%9F%E3%81%8A%E5%BA%97/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のお話/食べたもの飲んだもの|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/%E9%A3%9F%E3%81%B9%E3%81%9F%E3%82%82%E3%81%AE%E9%A3%B2%E3%82%93%E3%81%A0%E3%82%82%E3%81%AE|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%ae%e3%81%8a%e8%a9%b1/%e9%a3%9f%e3%81%b9%e3%81%9f%e3%82%82%e3%81%ae%e9%a3%b2%e3%82%93%e3%81%a0%e3%82%82%e3%81%ae)/page/:n((?!(?:2|3|4|5|6)(?:/|$))\\d+)/",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/%E9%A3%9F%E3%81%B9%E3%81%9F%E3%82%82%E3%81%AE%E9%A3%B2%E3%82%93%E3%81%A0%E3%82%82%E3%81%AE/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のお話/食べたもの飲んだもの|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/%E9%A3%9F%E3%81%B9%E3%81%9F%E3%82%82%E3%81%AE%E9%A3%B2%E3%82%93%E3%81%A0%E3%82%82%E3%81%AE|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%ae%e3%81%8a%e8%a9%b1/%e9%a3%9f%e3%81%b9%e3%81%9f%e3%82%82%e3%81%ae%e9%a3%b2%e3%82%93%e3%81%a0%e3%82%82%e3%81%ae)/page/:n((?!(?:2|3|4|5|6)(?:/|$))\\d+)",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/%E9%A3%9F%E3%81%B9%E3%81%9F%E3%82%82%E3%81%AE%E9%A3%B2%E3%82%93%E3%81%A0%E3%82%82%E3%81%AE/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のit話|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AEit%E8%A9%B1|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%aeit%e8%a9%b1)/page/:n((?!(?:2|3)(?:/|$))\\d+)/",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AEit%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のit話|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AEit%E8%A9%B1|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%aeit%e8%a9%b1)/page/:n((?!(?:2|3)(?:/|$))\\d+)",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AEit%E8%A9%B1/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(uzu-groupのお話/デリバリー事業報告|uzu-group%E3%81%AE%E3%81%8A%E8%A9%B1/%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC%E4%BA%8B%E6%A5%AD%E5%A0%B1%E5%91%8A|uzu-group%e3%81%ae%e3%81%8a%e8%a9%b1/%e3%83%87%e3%83%aa%e3%83%90%e3%83%aa%e3%83%bc%e4%ba%8b%e6%a5%ad%e5%a0%b1%e5%91%8a)/page/:n((?!(?:2)(?:/|$))\\d+)/",
+   "destination": "/category/uzu-group%E3%81%AE%E3%81%8A%E8%A9%B1/%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC%E4%BA%8B%E6%A5%AD%E5%A0%B1%E5%91%8A/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(uzu-groupのお話/デリバリー事業報告|uzu-group%E3%81%AE%E3%81%8A%E8%A9%B1/%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC%E4%BA%8B%E6%A5%AD%E5%A0%B1%E5%91%8A|uzu-group%e3%81%ae%e3%81%8a%e8%a9%b1/%e3%83%87%e3%83%aa%e3%83%90%e3%83%aa%e3%83%bc%e4%ba%8b%e6%a5%ad%e5%a0%b1%e5%91%8a)/page/:n((?!(?:2)(?:/|$))\\d+)",
+   "destination": "/category/uzu-group%E3%81%AE%E3%81%8A%E8%A9%B1/%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC%E4%BA%8B%E6%A5%AD%E5%A0%B1%E5%91%8A/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のお話/uberおすすめ|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/uber%E3%81%8A%E3%81%99%E3%81%99%E3%82%81|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%ae%e3%81%8a%e8%a9%b1/uber%e3%81%8a%e3%81%99%e3%81%99%e3%82%81)/page/:n(\\d+)/",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/uber%E3%81%8A%E3%81%99%E3%81%99%E3%82%81/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:c(飲食店のお話/uberおすすめ|%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/uber%E3%81%8A%E3%81%99%E3%81%99%E3%82%81|%e9%a3%b2%e9%a3%9f%e5%ba%97%e3%81%ae%e3%81%8a%e8%a9%b1/uber%e3%81%8a%e3%81%99%e3%81%99%e3%82%81)/page/:n(\\d+)",
+   "destination": "/category/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E3%81%8A%E8%A9%B1/uber%E3%81%8A%E3%81%99%E3%81%99%E3%82%81/",
+   "permanent": true
   }
  ],
  "rewrites": [

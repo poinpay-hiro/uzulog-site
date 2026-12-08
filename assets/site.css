@@ -134,7 +134,7 @@ small{font-size:13px}
 .author p{margin:6px 0;font-size:15px;line-height:1.9}
 .acts{list-style:none;margin:16px 0 0;padding:0}
 .acts li{padding:20px 0;border-bottom:1px solid #ddd}
-.acts h2{font-size:20px;line-height:1.6}.acts p{margin:4px 0;font-size:16px;line-height:1.9}.acts .san{font-size:.75em}
+.acts h2{font-size:20px;line-height:1.6}.acts p{margin:4px 0;font-size:16px;line-height:1.9}
 
 @media(max-width:879px){
 /* 見出しが2段に収まらない幅: 3段。390px より狭いと同じ割合で縮む */
