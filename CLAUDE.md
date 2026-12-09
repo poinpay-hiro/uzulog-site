@@ -11,7 +11,7 @@
 - `lib/site.mjs`＝読み込みと共通部品、`lib/decor.mjs`＝旧記事の装飾を数種類にそろえる対応表。
 - `data/site.json`＝サイト全体の設定、`data/top.json`＝トップの4枚・選んだ記事・人気記事、`data/author.json`＝「この記事を書いた人」、`data/privacy.json`＝プライバシーポリシー（制定日 `date` は公開日に合わせる）。文面の差し替えはここだけ直す。
 - `vercel.json` は手で直さない。`node scripts/gen-vercel.mjs` で作り直す（転送表 `data/redirects.json`・`/?p=`・添付ページ・旧画像・月別と日別・カテゴリの奥のページ番号。旧画像の例外は `data/image-redirects.json`）。Vercel のルートの上限は1デプロイ 2,048。
-- **検索に出すかどうかは `data/site.json` の `indexable` の1か所。** 今は `false`（全ページ noindex）。切り替えの日に `true` にする。canonical は最初から `https://uzulog.com`。
+- **検索に出すかどうかは `data/site.json` の `indexable` の1か所。** 2026-12-09（ops id=65）から `true`（404 だけ noindex）。`false` に戻すと全ページ noindex。canonical は最初から `https://uzulog.com`。
 - Vercel プロジェクト・DNS・ドメインは司令塔が行う。Code は触らない。
 
 ## 1. 持ち込み禁止
@@ -22,7 +22,7 @@
 
 ## 2. 自動検品
 
-- `npm run verify`（build → `scripts/verify.mjs`・36項目）。1つでも FAIL なら終了コード1。
+- `npm run verify`（build → `scripts/verify.mjs`・37項目）。1つでも FAIL なら終了コード1。
 - **サイトを変えたら必ず実行し、FAIL は自分で直して全PASSまで自走（上限10回）。**
 - 項目は `scripts/verify.mjs` の出力が正。**検品を弱める変更（項目削除・条件緩和）は事前承認必須。** 変えたら理由を報告に書く。
 - 引っ越しフォルダと見比べる項目は、同じPCに `~/uzulog-migration` があるときだけ中身まで調べる。

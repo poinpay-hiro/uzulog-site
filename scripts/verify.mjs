@@ -103,4 +103,7 @@ if (fs.existsSync(M)) {
   const old = [...new Set([...mj("image-manifest.json"), ...mj("image-alias.json")])].filter((u) => u.startsWith(base)).map((u) => u.slice(18).replace(/\?.*/, ""));
   ck("記録にある旧画像のURLが新しい画像に着く", old.length < 4500 ? ["照合元が少なすぎる"] : old.filter((u) => !lands(u) !== gone.test(u)), `${old.length}件・うち外したもの${old.filter((u) => gone.test(u)).length}`);
 } else wn("旧画像のURLとの照合", "引っ越し作業フォルダが無い環境なので省略");
+// 検索に出す切り替え（2026-12-09・ops id=65）。noindex 以外の止め方・feed の配信・og:url も見る
+const vj = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8")), fd = read("/feed.xml");
+ck("検索を止める指定がほかに無く、feed・og:url も uzulog.com", [...html.filter((f) => /<meta name="robots" content="(?!noindex")|<meta name="googlebot"|<meta[^>]*nofollow/i.test(H.get(f)) || (f !== "/404.html" && !H.get(f).includes(`<meta property="og:url" content="https://uzulog.com${encodeURI(f.replace(/index\.html$/, ""))}">`))), ...(JSON.stringify(vj.headers).includes("X-Robots-Tag") ? ["vercel.json に X-Robots-Tag"] : []), ...(vj.rewrites.some((r) => r.source === "/feed/" && r.destination === "/feed.xml") ? [] : ["/feed/ の配信が無い"]), ...[...fd.matchAll(/<link>([^<]+)/g)].map((m) => m[1]).filter((u) => !u.startsWith("https://uzulog.com/")), ...(fd.includes('<atom:link href="https://uzulog.com/feed/"') ? [] : ["feed の自分のURL"])]);
 console.log(`\n${n}項目: FAIL ${fail}・WARN ${warn}`); process.exit(fail ? 1 : 0);
