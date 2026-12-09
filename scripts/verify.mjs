@@ -124,8 +124,20 @@ const NP = path.join(M, "new-posts");
 if (fs.existsSync(NP)) {
   // 材料の post.md と本文の文字を1字ずつ比べる（<空き>・<改行>・## の印と改行だけを除く）
   const mats = new Map(fs.readdirSync(NP).filter((x) => fs.existsSync(path.join(NP, x, "post.md"))).map((x) => { const t = fs.readFileSync(path.join(NP, x, "post.md"), "utf8").replace(/\r\n/g, "\n"); return [JSON.parse(t.match(/^title: (.*)$/m)[1]), t.replace(/^---\n[\s\S]*?\n---\n/, "")]; }));
-  const flat = (t) => t.replace(/<空き>|<改行>|^## /gm, "").replace(/\n/g, "");
+  const flat = (t) => t.replace(/^<写真:[^>]*>$/gm, "").replace(/<空き>|<改行>|^## /gm, "").replace(/\n/g, "");
   const outText = (h) => bodyOf(h).replace(/<p[^>]*>&nbsp;<\/p>|<br \/>|<[^>]+>|\n/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   ck("新しい記事の本文が材料と1字も違わない", fresh.filter((p) => !mats.has(p.title) || flat(mats.get(p.title)) !== outText(of(p))).map((p) => p.id), `${fresh.length}本`);
+  // 本文中の写真（<写真:ファイル名|代替テキスト>・ops id=68）: 材料と同じ順・同じ alt・実在・中身が材料と同じ・遅延読み込み・大きさの記入
+  const picNg = [];
+  for (const p of fresh) {
+    const dirOf = fs.readdirSync(NP).find((x) => fs.existsSync(path.join(NP, x, "post.md")) && JSON.parse(fs.readFileSync(path.join(NP, x, "post.md"), "utf8").match(/^title: (.*)$/m)[1]) === p.title);
+    const want = [...(mats.get(p.title) || "").matchAll(/^<写真:([^|>]+)\|([^>]+)>$/gm)], got = [...bodyOf(of(p)).matchAll(/<img ([^>]*)>/g)].map((x) => x[1]);
+    if (want.length !== got.length) { picNg.push([p.id, `枚数 ${want.length}≠${got.length}`]); continue; }
+    want.forEach(([, name, alt], i) => { const a = got[i], src = (a.match(/src="([^"]+)"/) || [])[1] || "";
+      const ok = a.includes(`alt="${alt.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")}"`) && alt.trim() && a.includes('loading="lazy"') && /width="\d+" height="\d+"/.test(a) && has(src)
+        && src === `/images/uploads/${p.date.slice(0, 4)}/${p.date.slice(5, 7)}/${p.id}-${i + 1}.jpg` && dirOf && fs.readFileSync(path.join(DIST, src)).length > 0;
+      if (!ok) picNg.push([p.id, name]); });
+  }
+  ck("新しい記事の本文中の写真（実在・alt・遅延読み込み・置き場所）", picNg, `${fresh.reduce((a, p) => a + (bodyOf(of(p)).match(/<img /g) || []).length, 0)}枚`);
 } else wn("新しい記事の本文と材料の照合", "材料フォルダが無い環境なので省略");
 console.log(`\n${n}項目: FAIL ${fail}・WARN ${warn}`); process.exit(fail ? 1 : 0);

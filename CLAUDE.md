@@ -22,7 +22,7 @@
 
 ## 2. 自動検品
 
-- `npm run verify`（build → `scripts/verify.mjs`・39項目）。1つでも FAIL なら終了コード1。
+- `npm run verify`（build → `scripts/verify.mjs`・40項目）。1つでも FAIL なら終了コード1。
 - **サイトを変えたら必ず実行し、FAIL は自分で直して全PASSまで自走（上限10回）。**
 - 項目は `scripts/verify.mjs` の出力が正。**検品を弱める変更（項目削除・条件緩和）は事前承認必須。** 変えたら理由を報告に書く。
 - 引っ越しフォルダと見比べる項目は、同じPCに `~/uzulog-migration` があるときだけ中身まで調べる。
@@ -54,7 +54,8 @@
 - 流れ：オーナーが話す → 司令塔が記事にまとめ、材料を `~/uzulog-migration/new-posts/<YYYY-MM-DD-名前>/`（`post.md`＋見出しの写真）に置く → Code が載せる。
 - 手順：作業ブランチ `post/<YYYY-MM-DD-名前>` を main から切る（main に直接コミットしない）→ `node scripts/new-post.mjs <材料フォルダ>` → `data/top.json` の `latest.id` を新しい番号に → `npm run verify` 全PASS → ブランチにコミット → 報告して承認宣言①（ブランチ push・プレビュー確認）→ 承認宣言②（main に取り込んで push＝本番）。
 - **本文の文字は1字も変えない。** 誤字に見えても直さず報告に書く（verify #39 が材料と1字ずつ比べる）。
-- `post.md` の書式：先頭に title・date（YYYY-MM-DD）・category（旧カテゴリ名、例「UZU-GROUPのお話」）・eyecatch・eyecatchAlt。本文は1行＝1段落 `<p>`、`<空き>`＝`<p>&nbsp;</p>`、`<改行>`＝段落内の `<br />`、`## `＝小見出し `<h3>`（旧記事の小見出しと同じ見た目）。これ以外の印はスクリプトが止める。
+- `post.md` の書式：先頭に title・date（YYYY-MM-DD）・category（旧カテゴリ名、例「UZU-GROUPのお話」）・eyecatch・eyecatchAlt。本文は1行＝1段落 `<p>`、`<空き>`＝`<p>&nbsp;</p>`、`<改行>`＝段落内の `<br />`、`## `＝小見出し `<h3>`（旧記事の小見出しと同じ見た目）。`<写真:ファイル名|代替テキスト>`（1行まるごと）＝本文中の写真1枚（`public/images/uploads/YYYY/MM/<番号>-<1から>.jpg`。中身はそのまま・撮影情報だけ外す・旧記事と同じ `<p><img …></p>`・alt は代替テキスト・遅延読み込み・長辺1200px以下）。これ以外の印はスクリプトが止める。
 - 番号：旧 WordPress の最大番号 8655 より後ろを順に（最初は 8656）。旧サイトの `?p=` と重ならない。URL は旧記事と同じ `/YYYY/MM/DD/<番号>/`。時刻は 12:00 に固定。
-- 写真：`public/images/uploads/YYYY/MM/<番号>-eyecatch.jpg`（中身はそのまま。撮影情報だけ外す）と一覧用 `public/thumb/<番号>.jpg`（360×270・macOS の sips）。記事ページの一番上にも出す（`eyecatchOnPage: true`・alt は eyecatchAlt）。本文中の写真の印はまだ無い（必要になったら足す）。
+- 写真：`public/images/uploads/YYYY/MM/<番号>-eyecatch.jpg`（中身はそのまま。撮影情報だけ外す）と一覧用 `public/thumb/<番号>.jpg`（360×270・macOS の sips）。記事ページの一番上にも出す（`eyecatchOnPage: true`・alt は eyecatchAlt）。本文中の写真は上の印で入れる（verify #40）。
+- 材料が改訂されたら、同じブランチで `node scripts/new-post.mjs <材料フォルダ> --replace <番号>` で作り直す（番号・URL・日付はそのまま。日付が違うと止まる。前回の本文中の写真は消して入れ直す）。前のコミットは書き換えず、追加でコミットする。
 - スクリプトは最後に `vercel.json` を作り直す（`?p=<番号>` の転送・カテゴリのページ数・2022年以降の月別と日別の転送）。同じ題名の記事があれば止まる。
