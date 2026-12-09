@@ -28,7 +28,7 @@ for (const p of posts) {
 <article>
 <div class="meta">${chips}<time datetime="${p.date.slice(0, 10)}">${jdate(p.date)}</time></div>
 <h1>${e(p.title)}</h1>
-${p.eyecatchOnPage ? `<img class="eye" src="${p.cardImage}" alt="">` : ""}
+${p.eyecatchOnPage ? `<img class="eye" src="${p.cardImage}" alt="${e(p.eyecatchAlt || "")}">` : ""}
 <div class="body">
 ${b}<!--/body--></div>
 ${site.amazonTag && hasAmazon(b) ? `<p class="pr">${e(site.amazonPostNotice)}</p>` : ""}

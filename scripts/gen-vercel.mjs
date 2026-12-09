@@ -14,6 +14,8 @@ export const extra = [
   to("/wp-content/:d(uploads|plugins/speech-bubble)/:p(.+)", "/images/:d/:p"),
   // 年のページ番号・月別・日別の一覧 → 年の入口。2000年は記事が1本だけなので記事へ
   ...both("/:y(201[5-9]|202[01])/:r(\\d{2}(?:/\\d{2})?(?:/page/\\d+)?|page/\\d+)", "/:y/"),
+  // 2022年以降（新しく足した記事の年）も同じ。記事の年から自動で作る（2026-12-09・ops id=67）
+  ...((ys) => (ys.length ? both(`/:y(${ys.join("|")})/:r(\\d{2}(?:/\\d{2})?(?:/page/\\d+)?|page/\\d+)`, "/:y/") : []))([...new Set(posts.map((p) => p.date.slice(0, 4)))].filter((y) => y > "2021").sort()),
   ...both("/2000", "/2000/01/01/7942/"), ...both("/2000/:r(\\d{2}(?:/\\d{2})?)", "/2000/01/01/7942/"),
   // カテゴリのページ番号のうち、新サイトに無いもの → カテゴリの1ページ目
   ...cats.flatMap((c) => { const n = Math.ceil(c.posts.length / site.perPage), ok = Array.from({ length: n - 1 }, (_, i) => i + 2).join("|"); return both(`/category/:c(${forms(c.url.slice(10, -1))})/page/:n(${ok ? `(?!(?:${ok})(?:/|$))` : ""}\\d+)`, encodeURI(c.url)); }),

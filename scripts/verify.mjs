@@ -1,6 +1,6 @@
 // 検品。1つでも FAIL なら終了コード1。WARN は push を止めないが報告に書く。弱める変更は事前承認必須（CLAUDE.md §2）
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { execFileSync } from "node:child_process";
-import { ROOT, rj, walk, site, posts, cats, readDoc } from "../lib/site.mjs"; import { plain } from "../lib/decor.mjs"; import { json as vercelJson, config, extra } from "./gen-vercel.mjs";
+import { ROOT, rj, walk, site, top, posts, cats, catsOf, get, readDoc } from "../lib/site.mjs"; import { plain } from "../lib/decor.mjs"; import { json as vercelJson, config, extra } from "./gen-vercel.mjs";
 const DIST = path.join(ROOT, "dist"), M = path.join(os.homedir(), "uzulog-migration"); let fail = 0, warn = 0, n = 0;
 const ck = (name, bad, info = "") => { n++; const ok = Array.isArray(bad) ? !bad.length : !bad; if (!ok) fail++; console.log(`${ok ? "PASS" : "FAIL"} ${n}. ${name}${info ? `（${info}）` : ""}${ok ? "" : " → " + JSON.stringify(Array.isArray(bad) ? [bad.length, ...bad.slice(0, 5)] : bad)}`); };
 const wn = (name, msg) => { n++; warn++; console.log(`WARN ${n}. ${name} → ${msg}`); };
@@ -106,4 +106,26 @@ if (fs.existsSync(M)) {
 // 検索に出す切り替え（2026-12-09・ops id=65）。noindex 以外の止め方・feed の配信・og:url も見る
 const vj = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8")), fd = read("/feed.xml");
 ck("検索を止める指定がほかに無く、feed・og:url も uzulog.com", [...html.filter((f) => /<meta name="robots" content="(?!noindex")|<meta name="googlebot"|<meta[^>]*nofollow/i.test(H.get(f)) || (f !== "/404.html" && !H.get(f).includes(`<meta property="og:url" content="https://uzulog.com${encodeURI(f.replace(/index\.html$/, ""))}">`))), ...(JSON.stringify(vj.headers).includes("X-Robots-Tag") ? ["vercel.json に X-Robots-Tag"] : []), ...(vj.rewrites.some((r) => r.source === "/feed/" && r.destination === "/feed.xml") ? [] : ["/feed/ の配信が無い"]), ...[...fd.matchAll(/<link>([^<]+)/g)].map((m) => m[1]).filter((u) => !u.startsWith("https://uzulog.com/")), ...(fd.includes('<atom:link href="https://uzulog.com/feed/"') ? [] : ["feed の自分のURL"])]);
+// 新しく足した記事（番号 8656 以降・2026-12-09・ops id=67）。手順は CLAUDE.md §6
+const fresh = posts.filter((p) => p.id >= 8656), newest = posts.slice(0, 10);
+const smAll = read("/sitemap.xml"), feedAll = read("/feed.xml");
+ck("新しい記事が旧記事と同じ場所に出る（写真・sitemap・年・カテゴリ・feed・トップ）", fresh.flatMap((p) => {
+  const h = of(p), y = H.get(`/${p.date.slice(0, 4)}/index.html`) || "", c = H.get(decodeURI(catsOf(p)[0].url).normalize("NFC") + "index.html") || "", ng = [];
+  if (!(p.eyecatchOnPage && p.eyecatchAlt && h.includes(`<img class="eye" src="${p.cardImage}" alt="${p.eyecatchAlt}">`) && has(p.cardImage) && files.has(`/thumb/${p.id}.jpg`))) ng.push("写真");
+  if ((p.body.match(/<h3>/g) || []).length !== (bodyOf(h).match(/<h3>/g) || []).length) ng.push("小見出し");
+  if (!smAll.includes(`<loc>https://uzulog.com${p.url}</loc>`)) ng.push("sitemap");
+  if (!y.includes(`href="${p.url}"`)) ng.push("年");
+  if (newest.includes(p) && !c.includes(`href="${p.url}"`)) ng.push("カテゴリ");
+  if (newest.includes(p) && !feedAll.includes(`<link>https://uzulog.com${p.url}</link>`)) ng.push("feed");
+  if (!/^\/\d{4}\/\d{2}\/\d{2}\/\d+\/$/.test(p.url) || p.url !== `/${p.date.slice(0, 10).replace(/-/g, "/")}/${p.id}/`) ng.push("URL");
+  return ng.length ? [[p.id, ...ng]] : [];
+}).concat(top.latest.mode === "manual" && !H.get("/index.html").includes(`href="${get(top.latest.id).url}"`) ? [["トップ"]] : []), `${fresh.length}本`);
+const NP = path.join(M, "new-posts");
+if (fs.existsSync(NP)) {
+  // 材料の post.md と本文の文字を1字ずつ比べる（<空き>・<改行>・## の印と改行だけを除く）
+  const mats = new Map(fs.readdirSync(NP).filter((x) => fs.existsSync(path.join(NP, x, "post.md"))).map((x) => { const t = fs.readFileSync(path.join(NP, x, "post.md"), "utf8").replace(/\r\n/g, "\n"); return [JSON.parse(t.match(/^title: (.*)$/m)[1]), t.replace(/^---\n[\s\S]*?\n---\n/, "")]; }));
+  const flat = (t) => t.replace(/<空き>|<改行>|^## /gm, "").replace(/\n/g, "");
+  const outText = (h) => bodyOf(h).replace(/<p[^>]*>&nbsp;<\/p>|<br \/>|<[^>]+>|\n/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  ck("新しい記事の本文が材料と1字も違わない", fresh.filter((p) => !mats.has(p.title) || flat(mats.get(p.title)) !== outText(of(p))).map((p) => p.id), `${fresh.length}本`);
+} else wn("新しい記事の本文と材料の照合", "材料フォルダが無い環境なので省略");
 console.log(`\n${n}項目: FAIL ${fail}・WARN ${warn}`); process.exit(fail ? 1 : 0);

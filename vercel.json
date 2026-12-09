@@ -1501,6 +1501,18 @@
     {
      "type": "query",
      "key": "p",
+     "value": "8656"
+    }
+   ],
+   "destination": "/2026/12/09/8656/",
+   "permanent": true
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "query",
+     "key": "p",
      "value": "8271"
     }
    ],
@@ -14851,6 +14863,16 @@
   },
   {
    "source": "/:y(201[5-9]|202[01])/:r(\\d{2}(?:/\\d{2})?(?:/page/\\d+)?|page/\\d+)",
+   "destination": "/:y/",
+   "permanent": true
+  },
+  {
+   "source": "/:y(2026)/:r(\\d{2}(?:/\\d{2})?(?:/page/\\d+)?|page/\\d+)/",
+   "destination": "/:y/",
+   "permanent": true
+  },
+  {
+   "source": "/:y(2026)/:r(\\d{2}(?:/\\d{2})?(?:/page/\\d+)?|page/\\d+)",
    "destination": "/:y/",
    "permanent": true
   },
